@@ -1,0 +1,21 @@
+{
+  "name": "mern-ecommerce-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack MERN E-Commerce Storefront with JWT auth, product catalog, cart, checkout, and dark/light mode",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "all": "^0.0.0"
+  }
+}
