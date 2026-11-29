@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import ProductCard from '../components/ProductCard';
+import { useAuth } from '../context/AuthContext';
 import { handleImageError } from '../utils/image';
 
 const HERO_IMAGE = '/products/hero.jpg';
 
 export default function HomePage() {
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState('');
@@ -84,9 +86,16 @@ export default function HomePage() {
             <a href="#catalog" className="btn btn-primary">
               Shop Catalog
             </a>
-            <Link to="/register" className="btn btn-outline">
-              Create Account
-            </Link>
+            {!authLoading &&
+              (isAuthenticated ? (
+                <Link to="/orders" className="btn btn-outline">
+                  My Orders
+                </Link>
+              ) : (
+                <Link to="/register" className="btn btn-outline">
+                  Create Account
+                </Link>
+              ))}
           </div>
         </div>
 
